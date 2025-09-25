@@ -1,0 +1,23 @@
+<h2>Tasks</h2>
+<form ng-submit="addTask()">
+  <input type="text" ng-model="newTask.title" placeholder="Title" required>
+  <input type="text" ng-model="newTask.description" placeholder="Description">
+  <input type="date" ng-model="newTask.dueDate">
+  <select ng-model="newTask.priority">
+    <option>Low</option>
+    <option>Medium</option>
+    <option>High</option>
+  </select>
+  <select ng-model="newTask.project">
+    <option ng-repeat="p in projects">{{p.name}}</option>
+  </select>
+  <button type="submit">Add Task</button>
+</form>
+<ul>
+  <li ng-repeat="t in tasks">
+    {{t.title}} - {{t.priority}} - {{t.status}}
+    <button ng-click="updateStatus(t, 'In Progress')">Start</button>
+    <button ng-click="updateStatus(t, 'Completed')">Complete</button>
+    <button ng-click="deleteTask($index)">Delete</button>
+  </li>
+</ul>
